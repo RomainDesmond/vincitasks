@@ -16,6 +16,7 @@ Dépôt :
 - Durée du pipeline avant / après cache : 
   - Durée total avant : 9 secondes
   - Durée total pip install : 4s
+- Durée entre push et détection des tests : 10 secondes
 - Difficultés rencontrées :
 Ligne qui permet de détecter l'erreur : 
 </br>![alt text](image.png)
