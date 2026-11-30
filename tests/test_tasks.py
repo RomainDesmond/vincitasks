@@ -1,6 +1,6 @@
 def test_health(client):
     resp = client.get("/health")
-    assert resp.status_code == 400
+    assert resp.status_code == 4004
     assert resp.get_json()["status"] == "ok"
 
 
