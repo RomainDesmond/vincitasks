@@ -14,8 +14,13 @@ Dépôt :
   
 - Preuve du refus de push direct (capture) : </br>![alt text](<Capture d'écran 2026-11-30 122736.png>)
 - Durée du pipeline avant / après cache : 
-  - Durée total avant : 9 secondes
-  - Durée total pip install : 4s
+  - Durée total avant (1job): 9 secondes
+  - Durée pip install (1job) : 4s
+  - Durée total avant (2jobs) : 39 secondes
+  - Durée total avant (2jobs) : 4 à 8 secondes (selon les jobs, lint:8s; testPython3.11:7s; testPython3.12: 4s)
+  - Durée total après (2jobs) : 29 secondes
+  - Durée total après (2jobs) : 3 à 4 secondes (selon les jobs, lint:4s; testPython3.11:3s; testPython3.12: 2s)
+
 - Durée entre push et détection des tests : 10 secondes
 - Difficultés rencontrées :
 Ligne qui permet de détecter l'erreur : 
