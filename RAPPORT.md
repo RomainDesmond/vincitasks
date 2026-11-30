@@ -22,6 +22,7 @@ Dépôt :
   - Durée total après (2jobs) : 3 à 4 secondes (selon les jobs, lint:4s; testPython3.11:3s; testPython3.12: 2s)
 
 - Durée entre push et détection des tests : 10 secondes
+PR cassé, on ne peut pas merge ![alt text](image.png)
 - Difficultés rencontrées :
 Ligne qui permet de détecter l'erreur : 
 </br>![alt text](image.png)
