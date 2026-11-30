@@ -6,7 +6,9 @@ Dépôt :
 ## Jour 1 – Contrôle des changements et premier pipeline
 - Règles de protection choisies et justification :
 - Preuve du refus de push direct (capture) :
-- Durée du pipeline avant / après cache :
+- Durée du pipeline avant / après cache : 
+  - Durée total avant : 9 secondes
+  - Durée total pip install : 4s
 - Difficultés rencontrées :
 
 ## Jour 2 – Build, versionnement et déploiement continu
