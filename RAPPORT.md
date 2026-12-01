@@ -27,8 +27,11 @@ PR cassé, on ne peut pas merge ![alt text](image.png)
 Ligne qui permet de détecter l'erreur : 
 </br>![alt text](image.png)
 (FAILED tests/test_tasks.py::test_health - AssertionError: assert 'ok' == 'ko') Ligne
-## Jour 2 – Build, versionnement et déploiement continu
 
+## Jour 2 – Build, versionnement et déploiement continu
+Comparaison slim et non slim :
+![alt text](image-slimvsnonslim.png)
+1,12 GB pour la version normale contre 131MB pour la version slim
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
