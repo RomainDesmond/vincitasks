@@ -69,13 +69,7 @@ jobs:
             - name: Déploiement de l'image par digest
               run: bash scripts/deploy.sh recette "${IMAGE_REF}"
             - name: SmokeTest
-              run: |
-                curl --fail \
-                --retry 10 \
-                --retry-delay 2 \
-                --retry-all-errors \
-                --max-time 5 \
-                "http://127.0.0.1:8000/health"
+              run: bash scripts/smoke-test.sh "$VERSION"
     deploy-production:
         name: Déploiement en prod
         runs-on: ubuntu-latest
@@ -100,13 +94,7 @@ jobs:
             - name: Déploiement de l'image par digest
               run: bash scripts/deploy.sh production "${IMAGE_REF}"
             - name: SmokeTest
-              run: |
-                curl --fail \
-                --retry 10 \
-                --retry-delay 2 \
-                --retry-all-errors \
-                --max-time 5 \
-                "http://127.0.0.1:8000/health"
+              run: bash scripts/smoke-test.sh "$VERSION"
             - name: Résumé de déploiement
               run: |
                 {
@@ -121,10 +109,11 @@ jobs:
                 } >> "$GITHUB_STEP_SUMMARY"
     release:
         runs-on: ubuntu-latest
-        if: startsWith(github.ref,'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v')
         permissions:
             contents: write
         steps:
+            - uses: actions/checkout@v4
             - run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
               env:
                 GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
