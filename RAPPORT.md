@@ -39,6 +39,9 @@ Alors d'un digest est calculé automatiquement, par conséquent non modifiable (
 (il vaut mieux importer des digest du à l'immuabilité qui permet d'avoir le même comportement à chaque fois contrairement à un tag)
 
 1,12 GB pour la version normale contre 131MB pour la version slim
+
+Déploiement : 
+![alt text](image-1.png)
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
