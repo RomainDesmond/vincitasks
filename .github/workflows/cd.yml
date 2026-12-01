@@ -107,3 +107,13 @@ jobs:
                     echo "| Commit | \`${COMMIT}\` |"
                     echo "| Auteur | @${AUTHOR} |"
                 } >> "$GITHUB_STEP_SUMMARY"
+    release:
+        runs-on: ubuntu-latest
+        if: startsWith(github.ref, 'refs/tags/v')
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v4
+            - run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+              env:
+                GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

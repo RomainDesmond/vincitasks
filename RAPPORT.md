@@ -54,6 +54,8 @@ Le temps pris est 1minutes 12, dont 19 secondes de pipelines. Le plus long est d
 Ensuite réduire la taille de l'image ou la garder en cache est un possibilité. Peut-être supprimer certaines vérifications qui ont déjà étaient faites car on reprendre une vieille version fonctionnel.
 
 Mes tags ne sont pas ceux du TP. On aurait du finir avec une 1.1.0 or j'ai une version 1.2.4 à la fin, ceci est du à des erreurs et ma volonté de ne pas supprimer les tags.
+Sur le changement de priorité, on est sur un changement mineur car l'ancienne version est rétrocompatible, cependant on est pas sur un simple fixe, on a de nouvelles fonctonnalités/possibilités
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
