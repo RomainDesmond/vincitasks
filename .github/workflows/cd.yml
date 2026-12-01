@@ -75,7 +75,7 @@ jobs:
                 --retry-delay 2 \
                 --retry-all-errors \
                 --max-time 5 \
-                "https://127.0.0.1:8000/health"
+                "http://127.0.0.1:8000/health"
     deploy-production:
         name: Déploiement en prod
         runs-on: ubuntu-latest
@@ -106,7 +106,7 @@ jobs:
                 --retry-delay 2 \
                 --retry-all-errors \
                 --max-time 5 \
-                "https://127.0.0.1:8000/health"
+                "http://127.0.0.1:8000/health"
             - name: Résumé de déploiement
               run: |
                 {
