@@ -42,6 +42,17 @@ Alors d'un digest est calculé automatiquement, par conséquent non modifiable (
 
 Déploiement : 
 ![alt text](image-1.png)
+
+Pour le changement de priorité, on est sur un changement mineur car l'ancienne version est rétrocompatible, cependant on est pas sur un simple fixe, on a de nouvelles fonctonnalités/possibilités donc on incrément le deuxième nombre 
+X.+.X (on incrémente sur le plus "+")
+
+
+Demande de review pour un rollback : 
+![alt text](image-RB.png)
+
+Le temps pris est 1minutes 12, dont 19 secondes de pipelines. Le plus long est d'attendre que la proposition soit validé. Il faut trouver un moyen d'accélérer celle-ci comme des notifications.
+Ensuite réduire la taille de l'image ou la garder en cache est un possibilité. Peut-être supprimer certaines vérifications qui ont déjà étaient faites car on reprendre une vieille version fonctionnel.
+
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
