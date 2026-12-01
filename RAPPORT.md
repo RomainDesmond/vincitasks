@@ -31,6 +31,13 @@ Ligne qui permet de détecter l'erreur :
 ## Jour 2 – Build, versionnement et déploiement continu
 Comparaison slim et non slim :
 ![alt text](image-slimvsnonslim.png)
+
+packages  sha-6df3819 (il est nommé 1.0.1 car j'ai eu un problème, j'ai donc fait résolu le problème)
+le digest sha est sha256:ffcc263009522405f70b7d1f83164b99e9a44b2177bbfda0f4f81564d1ae3971
+Un tag est choisi, modifiable et peut être lié à plusieurs images.
+Alors d'un digest est calculé automatiquement, par conséquent non modifiable (immuable) et est lié qu'à une seule image
+(il vaut mieux importer des digest du à l'immuabilité qui permet d'avoir le même comportement à chaque fois contrairement à un tag)
+
 1,12 GB pour la version normale contre 131MB pour la version slim
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 

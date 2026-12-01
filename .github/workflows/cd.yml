@@ -3,7 +3,7 @@ name: CD
 on:
     push:
         branches: [main]
-        tags: [v*.*.*]
+        tags: ["v*.*.*"]
     pull_request:
         branches: [main]
 permissions:
@@ -13,10 +13,12 @@ concurrency:
     group: cd-${{ github.ref }}
     cancel-in-progress: true
 jobs:
-    cd:
+    image:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+            - id: repo
+              run: echo "name=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
             - uses: docker/setup-buildx-action@v3
             - uses: docker/login-action@v3
               if: github.event_name != 'pull_request'
@@ -32,6 +34,7 @@ jobs:
                     type=sha
                     type=semver,pattern={{version}}
             - uses: docker/build-push-action@v6
+              id: build
               with:
                 context: .
                 push: ${{ github.event_name != 'pull_request' }} #Push que sur main
@@ -41,3 +44,19 @@ jobs:
                 cache-to: type=gha,mode=max
                 build-args: |
                     APP_VERSION=${{ steps.meta.outputs.version }}
+        outputs: 
+            version: ${{ steps.meta.outputs.version }}
+            image_ref: ghcr.io/${{ steps.repo.outputs.name }}@${{ steps.build.outputs.digest }}
+    deploy-recette:
+        runs-on: ubuntu-latest
+        needs: image
+        environment: recette
+        permissions:
+            packages: read
+        
+    deploy-production:
+        runs-on: ubuntu-latest
+        needs: [image,deploy-recette]
+        environment: production
+        permissions:
+            packages: read
