@@ -53,6 +53,7 @@ Demande de review pour un rollback :
 Le temps pris est 1minutes 12, dont 19 secondes de pipelines. Le plus long est d'attendre que la proposition soit validé. Il faut trouver un moyen d'accélérer celle-ci comme des notifications.
 Ensuite réduire la taille de l'image ou la garder en cache est un possibilité. Peut-être supprimer certaines vérifications qui ont déjà étaient faites car on reprendre une vieille version fonctionnel.
 
+Mes tags ne sont pas ceux du TP. On aurait du finir avec une 1.1.0 or j'ai une version 1.2.4 à la fin, ceci est du à des erreurs et ma volonté de ne pas supprimer les tags.
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
