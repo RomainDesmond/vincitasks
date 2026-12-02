@@ -74,6 +74,10 @@ On pourrait vouloir révoquer les droits de l'ancien secret mais ça implique qu
 
 Les tests et déploiements passent toujours après la modificaiton 
 ![alt text](image-PreuveTP3A.png)
+Gitleaks détecte les anciens leaks mais uniquement lorsque l'on lance à la main le workflow :
+![alt text](image-2.png)
+Avec les détails : 
+![alt text](image-3.png)
 
-
+La raison est qu'ils sont encore dans l'historique. Si le workflow n'est pas lancé à la main il n'est pas lancé sur tous l'historique mais uniquement sur le dernier commit.
 ## Jour 4 – DAST, non-régression, performance du pipeline
