@@ -1,11 +1,7 @@
-name: Rollbacks
+name: security
 
 on:
-    push:
-        branches: [main]
-        tags: ["v*.*.*"]
-    pull_request:
-        branches: [main]
+    push
 jobs:
     secrets:
         name: Secrets (gitleaks)
