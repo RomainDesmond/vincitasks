@@ -1,7 +1,8 @@
 name: security
 
 on:
-    push
+    push:
+    workflow_dispatch:
 jobs:
     secrets:
         name: Secrets (gitleaks)
