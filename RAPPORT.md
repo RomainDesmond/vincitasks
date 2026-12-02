@@ -58,4 +58,20 @@ Sur le changement de priorité, on est sur un changement mineur car l'ancienne v
 
 ## Jour 3 – Sécurité dans le pipeline (secrets, SAST, SCA)
 
+| Fichier et ligne | Règle gitleaks | Vrai secret ou faux positif | Justification |
+| :--- | :---: | ---: | - |
+| app/config.py; ligne 10 | generic-api-key | Vrai | C'est un clef permettant d'accéder au storage |
+| **Gras** | *Italique* | `Code` | - |
+Ils trouvent une clef d'accès au storage dans les deux cas. Mais il dit que c'est possible harcodé et que c'est peu sévère comme problème. Cependant bandit trouve plus qque les leaks et trouve un leak en plus, car ce n'est pas qu'un outil qui détecte des leaks et il ne se recherche pas de la même manière que gitleaks.
+
+Si ces secrets étaient réels, il faudrait modifier et révoquer les anciens secrets, en utilisant les bonnes pratiques pour les tuiliser. C'est à dire pas hardcodé, mais stocké dans un vault et récupéré via ce vault.
+1- Créer un nouveau secret
+2- mettre en place la nouvelle solution pour récupérer le nouveau secret
+3- vérifier le fonctionnement
+4- Révoquer les droits de l'ancien secret
+
+On pourrait vouloir révoquer les droits de l'ancien secret mais ça implique que l'application ne peut fonctionner pendant ce temps. C'est un choix à faire. Cependant il faut le révoquer dès que possible dans tous les cas.
+
+
+
 ## Jour 4 – DAST, non-régression, performance du pipeline

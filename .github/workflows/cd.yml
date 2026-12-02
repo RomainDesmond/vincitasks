@@ -83,6 +83,7 @@ jobs:
             IMAGE_REF: ${{ needs.image.outputs.image_ref }}
             VERSION: ${{ needs.image.outputs.version }}
             COMMIT: ${{ github.sha }}
+            SECRET_KEY: ${{ secrets.SECRET_KEY }}
             AUTHOR: ${{ github.actor }}
         steps:
             - uses: actions/checkout@v4
