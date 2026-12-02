@@ -1,21 +1,23 @@
 name: CI
-
+permissions: {}
 on:
     push:
         branches: [main]
     pull_request:
         branches: [main]
-permissions:
-    contents: read
 concurrency:
     group: ci-${{ github.ref }}
     cancel-in-progress: true
 jobs:
     lint:
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-python@v5
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with:
+                persist-credentials: false
+            - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
               with:
                 python-version: "3.12"
                 cache : pip
@@ -28,9 +30,13 @@ jobs:
             matrix:
                 python: [3.11, 3.12]
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-python@v5
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with:
+                persist-credentials: false
+            - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
               with:
                 python-version: ${{ matrix.python }}
                 cache: pip
@@ -41,4 +47,4 @@ jobs:
               if: always()
               with:
                 name: rapport-tests-py${{ matrix.python}}
-                path: rapport-test.xml
+                path: rapport-tests.xml

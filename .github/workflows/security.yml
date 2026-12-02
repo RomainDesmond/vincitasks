@@ -1,5 +1,5 @@
 name: security
-
+permissions: {}
 on:
     push:
     workflow_dispatch:
@@ -7,10 +7,13 @@ jobs:
     secrets:
         name: Secrets (gitleaks)
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
               with:
                 fetch-depth: 0
+                persist-credentials: false
             - uses: gitleaks/gitleaks-action@v2
               env:
                 GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
