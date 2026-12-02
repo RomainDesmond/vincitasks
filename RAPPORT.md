@@ -96,4 +96,25 @@ sca détecte des dépendences qui ne sont pas à jour.
 
 Liste dans code scanning (non exaustif): 
 ![alt text](image-7.png)
+
+Les tests qui ne passent pas : 
+![alt text](image-8.png)
+
+
+| Règle | Contrôle automatisé | Où dans le pipeline | Preuve produite | Limite ou risque résiduel |
+|---|---|---|---|---|
+| R1 | gitleaks | workflow security dans le job secret | secret dans gitleaksignore déclenchant un échec (sauf depuis leur ajout dans ce fichier) | certains secrets ne sont pas couvers du au pattern utilisé par gitleaks |
+| R2 | - | - | - | - |
+| R3 | trivy | jobs sca + image dans le workflow security | échec du jobs avant correction des vulnérabilités | - |
+| R4 | bandit | job bandit dans le workflow security | échec du jobs lorsqu'il y avait des vulnérabilités | - |
+| R5 | trivy | job image | - | - |
+| R6 | - | - | - | - |
+| R7 | Gitleaks | workflow security dans le job secret, rien pour les comptes techniques | plus aucun secret détecté par Gitleaks | certains secrets ne sont pas couvers du au pattern utilisé par gitleaks |
+| R8 | - | dans trivyignore | - | erreur lors de l'écriture impliquant un mauvais ignore (trop long ou mauvaise CVE ignoré) |
+| R9 | - | - | - | - |
+| R10 | - | - | - | - |
+
+
+
 ## Jour 4 – DAST, non-régression, performance du pipeline
+
