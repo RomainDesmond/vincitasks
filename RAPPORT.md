@@ -72,6 +72,8 @@ Si ces secrets étaient réels, il faudrait modifier et révoquer les anciens se
 
 On pourrait vouloir révoquer les droits de l'ancien secret mais ça implique que l'application ne peut fonctionner pendant ce temps. C'est un choix à faire. Cependant il faut le révoquer dès que possible dans tous les cas.
 
+Les tests et déploiements passent toujours après la modificaiton 
+![alt text](image-PreuveTP3A.png)
 
 
 ## Jour 4 – DAST, non-régression, performance du pipeline
