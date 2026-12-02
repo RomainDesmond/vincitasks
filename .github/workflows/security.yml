@@ -2,6 +2,7 @@ name: security
 permissions: {}
 on:
     push:
+    pull_request:
     workflow_dispatch:
 jobs:
     secrets:
@@ -17,3 +18,84 @@ jobs:
             - uses: gitleaks/gitleaks-action@v2
               env:
                 GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    sast:
+        name: Sast(semgrep)
+        runs-on: ubuntu-latest
+        container: semgrep/semgrep
+        permissions:
+            contents: read
+            security-events: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with: 
+                persist-credentials: false
+            - run: semgrep scan --config p/python --config p/owasp-top-ten --sarif --output semgrep.sarif
+            - uses: github/codeql-action/upload-sarif@v3
+              if: always()
+              with:
+                sarif_file: semgrep.sarif  
+    bandit:
+        name: bandit
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with: 
+                persist-credentials: false
+            - run: pip install bandit
+            - run: bandit -r app wsgi.py --severity-level medium
+    sca:
+        name: sca(pip audit et Trivy)
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with: 
+                persist-credentials: false
+            - run: pip install pip-audit && pip-audit -r requirements.txt
+            - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+              with: 
+                scan-type: fs
+                severity: HIGH,CRITICAL
+                ignore-unfixed: true
+                exit-code: "1"
+    image:
+        name: image(Trivy et SBOM)
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+              with: 
+                persist-credentials: false
+            - uses: docker/build-push-action@v6
+              with:
+                context: .
+                push: false
+                load: true
+                tags: vincitasks:scan
+                cache-from: type=gha
+                cache-to: type=gha,mode=max
+            - name: Scan de l'image
+              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # à vérifier et épingler
+              with:
+                image-ref: vincitasks:scan
+                severity: HIGH,CRITICAL
+                ignore-unfixed: true
+                exit-code: "1"
+            - name: SBOM
+              if: always()
+              uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+              with:
+                image-ref: vincitasks:scan
+                format: cyclonedx
+                output: sbom.cdx.json
+            - name: Archivage du SBOM
+              if: always()
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # à épingler
+              with:
+                name: sbom
+                path: sbom.cdx.json
+                retention-days: 90
