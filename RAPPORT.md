@@ -81,5 +81,19 @@ Avec les détails :
 ![alt text](image-3.png)
 
 Capture du leak détecté en pre-commit:
-![alt text](image-4.png)
+![alt text](image-4.png)    
+
+
+Règles sur le main : 
+![alt text](image-5.png)
+
+Les tests qui passent ou non :
+![alt text](image-6.png)
+
+Bandit détecte plusieurs issues, dont une en high
+L'image a une CVE de sévérité élevé.
+sca détecte des dépendences qui ne sont pas à jour.
+
+Liste dans code scanning (non exaustif): 
+![alt text](image-7.png)
 ## Jour 4 – DAST, non-régression, performance du pipeline
