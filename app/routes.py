@@ -61,9 +61,10 @@ def complete_task(task_id):
 @bp.get("/tasks/search")
 def search_tasks():
     q = request.args.get("q", "")
-    # Recherche rapide (à revoir)
-    query = "SELECT * FROM tasks WHERE title LIKE '%" + q + "%'"
-    rows = get_db().execute(query).fetchall()
+    rows = get_db().execute(
+        "SELECT * FROM tasks WHERE title LIKE ?",
+        (f"%{q}%",),
+    ).fetchall()
     return jsonify([_to_dict(r) for r in rows])
 
 
