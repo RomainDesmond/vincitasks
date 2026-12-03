@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from app import create_app          # ADAPTER : votre factory
-from app.db import get_db           # ADAPTER : où se trouve get_db
+from app import create_app  # ADAPTER : votre factory
+from app.db import get_db  # ADAPTER : où se trouve get_db
 
 
 @pytest.fixture
