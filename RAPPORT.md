@@ -104,15 +104,15 @@ Les tests qui ne passent pas :
 | Règle | Contrôle automatisé | Où dans le pipeline | Preuve produite | Limite ou risque résiduel |
 |---|---|---|---|---|
 | R1 | gitleaks | workflow security dans le job secret | secret dans gitleaksignore déclenchant un échec (sauf depuis leur ajout dans ce fichier) | certains secrets ne sont pas couvers du au pattern utilisé par gitleaks |
-| R2 | - | - | - | - |
+| R2 | Règle de protection de branche (ruleset) sur main, reviewers requis sur l'environnement production | Settings › Rules, Settings › Environments › production / recette | PR avec approbation tracée, checks requis verts, validation du déploiement prod dans l'historique | L'approbation peut prendre du temps |
 | R3 | trivy | jobs sca + image dans le workflow security | échec du jobs avant correction des vulnérabilités | - |
 | R4 | bandit | job bandit dans le workflow security | échec du jobs lorsqu'il y avait des vulnérabilités | - |
-| R5 | trivy | job image | - | - |
+| R5 | trivy | job image de security.yml | Log Trivy de l'image. Dockerfile avec base python:3.12-slim | - |
 | R6 | - | - | - | - |
 | R7 | Gitleaks | workflow security dans le job secret, rien pour les comptes techniques | plus aucun secret détecté par Gitleaks | certains secrets ne sont pas couvers du au pattern utilisé par gitleaks |
-| R8 | - | dans trivyignore | - | erreur lors de l'écriture impliquant un mauvais ignore (trop long ou mauvaise CVE ignoré) |
-| R9 | - | - | - | - |
-| R10 | - | - | - | - |
+| R8 | trivyignore | dans trivyignore | - | erreur lors de l'écriture impliquant un mauvais ignore (trop long ou mauvaise CVE ignoré) |
+| R9 | non couvert | Ajouter un scan qui fait un rapport | - | - |
+| R10 | non couvert | il faudrait activer la rétentions dans les settings | - | - |
 
 
 
