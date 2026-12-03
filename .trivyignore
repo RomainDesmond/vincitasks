@@ -1,0 +1,17 @@
+# .trivyignore : exceptions Trivy du projet vincitasks
+#
+# Règle R8 :
+#   - une entrée = un identifiant, précédé de commentaires :
+#     justification, validé par, date de création
+#   - expiration obligatoire, 30 jours maximum : exp:AAAA-MM-JJ
+#   - une entrée expirée n'est plus ignorée, donc le job repasse au rouge
+#   - on n'ignore que ce qui n'a aucun correctif applicable
+
+# Identifiant   : CVE-2099-00000 (fictif, démonstration du format)
+# Paquet        : libexemple1 (image de base Debian)
+# Justification : fausse CVE, mais exemple pour le TP
+
+# Validé par    : Romain DESMOND
+# Créée le      : 2026-12-02
+# Expire le     : 2027-01-01 (30 jours)
+CVE-2099-00000 exp:2027-01-01 #fausse CVE pour l'exemple
